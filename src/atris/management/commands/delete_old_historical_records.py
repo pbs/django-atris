@@ -11,7 +11,7 @@ HistoricalRecord = get_history_model()
 
 class Command(BaseCommand):
     help = """
-        Deletes historical records older than the specified days or months.
+        Deletes historical records older than the specified days or weeks.
         You must supply either the days or the weeks param.
     """
 
@@ -35,7 +35,7 @@ class Command(BaseCommand):
             default=None,
             help=(
                 "Any historical record older than "
-                "the number of months specified gets deleted."
+                "the number of weeks specified gets deleted."
             ),
         )
         parser.add_argument(

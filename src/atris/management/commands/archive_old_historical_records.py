@@ -15,7 +15,7 @@ HistoricalRecord = get_history_model()
 
 class Command(BaseCommand):
     help = """
-        Archives historical records older than the specified days or months.
+        Archives historical records older than the specified days or weeks.
         You must supply either the days or the weeks param.
         The historical entries older than the specified days will be moved to
         the "atris_archivedhistoricalrecord" table.
@@ -41,7 +41,7 @@ class Command(BaseCommand):
             default=None,
             help=(
                 "Any historical record older than "
-                "the number of months specified gets archived."
+                "the number of weeks specified gets archived."
             ),
         )
 
@@ -60,8 +60,8 @@ class Command(BaseCommand):
     def migrate_data(self, days=None, weeks=None):
         if days and weeks:
             logger.info(
-                "Both days and weeks parameters were supplied for migrating"
-                "history records! The weeks parameter will be used as the"
+                "Both days and weeks parameters were supplied for migrating "
+                "history records! The weeks parameter will be used as the "
                 "delimiter!"
             )
         td = timedelta(weeks=weeks) if weeks else timedelta(days=days)
